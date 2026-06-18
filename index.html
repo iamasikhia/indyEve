@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndyEve | Eve Keller | IndyEve.com</title>
+  <meta name="description" content="Eve Keller, real estate agent, insurance professional, sports bar franchise owner, speaker, and community builder in Indianapolis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ───────────────────────────────────────────── */
+    :root {
+      --plum:          #2D1B4E;
+      --gold:          #F5C842;
+      --gold-deep:     #c9a020;
+      --offwhite:      #FAF7F2;
+      --offwhite-warm: #F5F0E8;
+      --section-alt:   #F2EDF8;
+      --coral:         #E8614D;
+      --lavender:      #C4A8D4;
+      --plum-light:    #3D2860;
+      --text-body:     #3a2d50;
+      --text-muted:    #8a7a9a;
+      --rule:          #e2d8ec;
+
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body:    'Figtree', system-ui, sans-serif;
+      --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ── RESET ────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--ff-body);
+      background: var(--offwhite);
+      color: var(--text-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* ── NAV ──────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 5%;
+      background: transparent;
+      transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    nav.pinned {
+      background: rgba(45, 27, 78, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(245,200,66,0.2);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+    }
+    .nav-logo-img {
+      height: 64px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .nav-book {
+      font-family: var(--ff-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0.55em 1.4em;
+      border: 1.5px solid var(--gold);
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-book:hover {
+      background: var(--gold);
+      color: var(--plum);
+    }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    #hero {
+      min-height: 100svh;
+      background: transparent;
+      display: grid;
+      grid-template-columns: 40% 1fr;
+      gap: 1rem;
+      align-items: center;
+      justify-items: center;
+      padding: 4rem 2% 3rem 4%;
+      position: relative;
+      overflow: clip;
+      border-bottom: none;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('images/eve.jpg') center/cover no-repeat;
+      filter: blur(18px);
+      transform: scale(1.05);
+      z-index: 0;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(45,27,78,0.85) 0%, rgba(45,27,78,0.5) 55%, rgba(45,27,78,0.2) 100%);
+      z-index: 1;
+    }
+    .hero-left, .hero-right { position: relative; z-index: 2; }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-city {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      font-family: var(--ff-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(250,247,242,0.7);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: rise 0.6s 0.2s var(--ease) forwards;
+    }
+    .hero-city::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+    .hero-name {
+      font-family: var(--ff-display);
+      font-weight: 900;
+      font-size: clamp(3.8rem, 8vw, 8.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      color: var(--offwhite);
+      margin-bottom: 0.2em;
+      opacity: 0;
+      animation: rise 0.8s 0.4s var(--ease) forwards;
+    }
+    .hero-name span {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 3.2rem);
+      color: var(--gold-deep);
+      line-height: 1.1;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: rise 0.8s 0.6s var(--ease) forwards;
+    }
+
+    .hero-rule {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin-bottom: 1.75rem;
+      opacity: 0;
+      animation: rise 0.6s 0.8s var(--ease) forwards;
+    }
+
+    .hero-sub {
+      font-family: var(--ff-body);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-weight: 400;
+      line-height: 1.75;
+      color: rgba(250,247,242,0.75);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: rise 0.8s 0.95s var(--ease) forwards;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 1em 2.25em;
+      background: var(--plum);
+      color: var(--gold);
+      font-family: var(--ff-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 6px 28px rgba(45,27,78,0.18);
+      opacity: 0;
+      animation: rise 0.8s 1.15s var(--ease) forwards;
+    }
+    .hero-cta:hover {
+      background: var(--gold);
+      color: var(--plum);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(245,200,66,0.28);
+    }
+    .hero-cta svg { flex-shrink: 0; transition: transform 0.2s; }
+    .hero-cta:hover svg { transform: translateX(3px); }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── ORBIT (now lives inside hero right column) ────────── */
+
+    .orbit-header {
+      text-align: center;
+      margin-bottom: 1rem;
+      width: 100%;
+    }
+    .orbit-eyebrow {
+      display: block;
+      font-family: var(--ff-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(250,247,242,0.6);
+      margin-bottom: 0.5rem;
+    }
+    .orbit-question {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.1rem, 2vw, 1.6rem);
+      color: var(--offwhite);
+    }
+
+    /* Scene: square that fits inside the viewport height */
+    .orbit-scene {
+      position: relative;
+      width: min(100%, calc(100svh - 9rem));
+      max-width: 740px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      flex-shrink: 0;
+    }
+
+    /* Subtle dashed ring drawn at ~76% diameter (≈ orbit path) */
+    .orbit-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+
+    /* Center circle */
+    .orbit-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(130px, 20%, 180px);
+      height: clamp(130px, 20%, 180px);
+      border-radius: 50%;
+      background: var(--plum);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 20;
+      box-shadow: 0 6px 36px rgba(45,27,78,0.3), 0 0 0 10px rgba(45,27,78,0.06);
+    }
+    .orbit-center-name {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .orbit-center-cta {
+      display: inline-block;
+      font-family: var(--ff-body);
+      font-size: clamp(0.55rem, 0.9vw, 0.72rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(250,247,242,0.8);
+      padding: 0.35em 0.75em;
+      border: 1px solid rgba(250,247,242,0.25);
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .orbit-center-cta:hover {
+      background: var(--gold);
+      color: var(--plum);
+      border-color: var(--gold);
+    }
+
+    /* Spinning wrapper — all items orbit together */
+    .orbit-track {
+      position: absolute;
+      inset: 0;
+      animation: orbit-spin 32s linear infinite;
+    }
+    @keyframes orbit-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Individual item — positioned by JS */
+    .orbit-item {
+      position: absolute;
+      cursor: pointer;
+    }
+
+    /* Counter-rotates so the bubble face stays upright */
+    .orbit-counter {
+      width: 100%; height: 100%;
+      animation: orbit-unspin 32s linear infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @keyframes orbit-unspin {
+      to { transform: rotate(-360deg); }
+    }
+
+    /* The visual circle */
+    .orbit-bubble {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: var(--ob-clr, var(--plum));
+      color: var(--ob-txt, #FAF7F2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.6rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.14);
+      position: relative;
+      overflow: hidden;
+    }
+    .orbit-bubble:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Sheen on hover */
+    .orbit-bubble::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .orbit-item:hover .orbit-bubble,
+    .orbit-item:focus-within .orbit-bubble {
+      transform: scale(1.18);
+      box-shadow: 0 10px 36px rgba(0,0,0,0.22);
+    }
+
+    .ob-icon {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1;
+      margin-bottom: 0.25em;
+      pointer-events: none;
+    }
+    .ob-name {
+      font-family: var(--ff-display);
+      font-weight: 700;
+      font-size: clamp(0.6rem, 1.3vw, 0.82rem);
+      line-height: 1.2;
+      pointer-events: none;
+    }
+
+    /* "or just book" line below orbit */
+    .orbit-direct {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      width: min(100%, 620px);
+    }
+    .orbit-direct .or-line {
+      flex: 1; height: 1px; background: var(--rule);
+    }
+    .orbit-direct a {
+      font-family: var(--ff-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .orbit-direct a:hover { color: var(--coral); }
+
+    /* Mobile fallback: orbit shrinks but stays circular */
+    @media (max-width: 420px) {
+      .ob-name { font-size: 0.48rem; }
+    }
+
+    /* ── DETAIL SECTIONS ──────────────────────────────────── */
+    .id-section {
+      padding: 5.5rem 5%;
+      border-top: 1px solid var(--rule);
+    }
+    .id-section:nth-child(even) { background: var(--section-alt); }
+    .id-section:nth-child(odd)  { background: var(--offwhite); }
+
+    .id-section-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* left column */
+    .id-aside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-top: 0.4rem;
+    }
+    .id-big-num {
+      font-family: var(--ff-display);
+      font-weight: 900;
+      font-size: 6rem;
+      line-height: 1;
+      color: var(--rule);
+      letter-spacing: -0.05em;
+      user-select: none;
+    }
+    .id-icon-lg {
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+    .id-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      font-family: var(--ff-body);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--plum);
+      background: rgba(245,200,66,0.18);
+      padding: 0.4em 0.9em;
+      border-radius: 2px;
+    }
+
+    /* right column */
+    .id-body {}
+    .id-body-name {
+      font-family: var(--ff-display);
+      font-weight: 900;
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      color: var(--plum);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .id-body-rule {
+      width: 50px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .id-body-pitch {
+      font-family: var(--ff-body);
+      font-size: clamp(0.95rem, 1.7vw, 1.1rem);
+      line-height: 1.8;
+      color: #5a4a6e;
+      margin-bottom: 1.75rem;
+    }
+    .id-credential {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      font-family: var(--ff-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 2.25rem;
+    }
+    .id-credential::before {
+      content: '';
+      width: 22px;
+      height: 1.5px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* section CTA */
+    .section-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+      padding: 0.85em 2em;
+      background: var(--gold);
+      color: var(--plum);
+      font-family: var(--ff-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 18px rgba(245,200,66,0.2);
+    }
+    .section-cta:hover {
+      background: var(--plum);
+      color: var(--gold);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(45,27,78,0.2);
+    }
+
+    /* ── READ MORE TOGGLE ────────────────────────────────── */
+    .re-more-wrap { display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem; }
+    .re-more-wrap[hidden] { display: none; }
+    .re-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      margin: 0.75rem 0 1.25rem;
+      font-family: var(--ff-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--plum);
+      border-bottom: 1.5px solid var(--gold);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .re-toggle:hover { color: var(--gold-deep); border-color: var(--gold-deep); }
+
+    /* ── MINI TESTIMONIALS ────────────────────────────────── */
+    .testimonial-row {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .mini-quote {
+      flex: 1;
+      min-width: 200px;
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      padding: 0.85rem 1rem;
+      border-left: 2px solid var(--gold);
+      background: rgba(245,200,66,0.06);
+      border-radius: 0 4px 4px 0;
+    }
+    .mini-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--ff-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-top: 0.4rem;
+      color: var(--gold-deep);
+    }
+
+    /* ── ABOUT SECTION ───────────────────────────────────── */
+    #about {
+      background: var(--plum);
+      padding: 0;
+      display: grid;
+      grid-template-columns: 35% 1fr;
+      align-items: stretch;
+      min-height: 60vh;
+    }
+    .about-photo-col {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: var(--plum-light);
+      overflow: hidden;
+      padding-top: 2rem;
+    }
+    .about-photo-col img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .about-text-col {
+      padding: 5rem 5% 5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .about-eyebrow {
+      font-family: var(--ff-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+    }
+    .about-eyebrow::before {
+      content: '';
+      width: 22px; height: 1.5px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .about-heading {
+      font-family: var(--ff-display);
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--offwhite);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .about-heading em {
+      color: var(--gold);
+      font-style: italic;
+    }
+    .about-bio {
+      font-family: var(--ff-body);
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
+      line-height: 1.8;
+      color: var(--lavender);
+      margin-bottom: 2rem;
+    }
+    .about-bio + .about-bio { margin-top: -1rem; }
+    .about-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+    }
+    .about-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .pillar-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.5em;
+    }
+    .pillar-text {
+      font-family: var(--ff-body);
+      font-size: 0.88rem;
+      color: rgba(250,247,242,0.75);
+      line-height: 1.55;
+    }
+    .pillar-text strong {
+      color: var(--offwhite);
+      font-weight: 600;
+    }
+
+    @media (max-width: 780px) {
+      #about {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .about-photo-col {
+        padding-top: 2rem;
+        min-height: 280px;
+      }
+      .about-text-col { padding: 3rem 5%; }
+    }
+
+    /* ── TESTIMONIALS SECTION ─────────────────────────────── */
+    #testimonials {
+      background: var(--offwhite);
+      padding: 5rem 5%;
+      border-top: 1px solid var(--rule);
+    }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .testimonials-eyebrow {
+      display: block;
+      font-family: var(--ff-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .testimonials-heading {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--plum);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .t-card {
+      background: var(--offwhite-warm);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .t-card:hover {
+      box-shadow: 0 8px 32px rgba(45,27,78,0.08);
+      transform: translateY(-2px);
+    }
+    .t-stars {
+      display: flex;
+      gap: 0.2rem;
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+    .t-title {
+      font-family: var(--ff-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--plum);
+      line-height: 1.3;
+    }
+    .t-body {
+      font-family: var(--ff-body);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #5a4a6e;
+      flex: 1;
+    }
+    .t-byline {
+      border-top: 1px solid var(--rule);
+      padding-top: 0.85rem;
+    }
+    .t-name {
+      font-family: var(--ff-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--plum);
+    }
+    .t-role {
+      font-family: var(--ff-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 0.1rem;
+    }
+
+    /* wide card spans two columns */
+    .t-card--wide { grid-column: span 2; }
+
+    @media (max-width: 900px) {
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .t-card--wide { grid-column: span 2; }
+    }
+    @media (max-width: 560px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .t-card--wide { grid-column: span 1; }
+    }
+
+    /* ── QUOTE STRIP ──────────────────────────────────────── */
+    #quote-strip {
+      background: var(--plum);
+      padding: 4rem 5%;
+      text-align: center;
+    }
+    .quote-text {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+      color: var(--offwhite);
+      line-height: 1.45;
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+    }
+    .quote-text strong {
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .quote-source {
+      font-family: var(--ff-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--lavender);
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────── */
+    footer {
+      background: var(--plum);
+      border-top: 3px solid var(--gold);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding: 4rem 5% 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-col-heading {
+      font-family: var(--ff-display);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .footer-col-list li {
+      font-family: var(--ff-body);
+      font-size: 0.85rem;
+      color: rgba(250,247,242,0.6);
+      line-height: 1.4;
+    }
+    .footer-col-list a {
+      color: rgba(250,247,242,0.6);
+      transition: color 0.2s;
+    }
+    .footer-col-list a:hover { color: var(--gold); }
+
+    .footer-logo-img {
+      height: 52px;
+      width: auto;
+      display: block;
+      margin-bottom: 1rem;
+      object-fit: contain;
+    }
+    .footer-tagline {
+      font-family: var(--ff-body);
+      font-size: 0.8rem;
+      color: var(--lavender);
+      margin-bottom: 1.25rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(250,247,242,0.2);
+      color: rgba(250,247,242,0.6);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .footer-social a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(245,200,66,0.08);
+    }
+    .footer-cta-btn {
+      display: inline-block;
+      padding: 0.65em 1.6em;
+      background: var(--gold);
+      color: var(--plum);
+      font-family: var(--ff-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .footer-cta-btn:hover {
+      background: var(--offwhite);
+      color: var(--plum);
+      transform: translateY(-1px);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(250,247,242,0.1);
+      padding: 1.25rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(250,247,242,0.3);
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media (max-width: 560px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 0.4rem; text-align: center; }
+    }
+
+    /* ── SCROLL REVEAL ────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.22s; }
+    .reveal-d3 { transition-delay: 0.36s; }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 860px) {
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 7rem 5% 3rem;
+        gap: 2rem;
+      }
+      .hero-right { order: -1; }
+      .orbit-scene { max-width: 480px; }
+    }
+
+    @media (max-width: 780px) {
+      nav { padding: 1rem 5%; }
+      .nav-book { display: none; }
+      .id-section-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .id-aside {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .id-big-num { font-size: 3.5rem; }
+      footer {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .footer-right { align-items: center; }
+      .footer-links { justify-content: center; }
+    }
+
+    /* ── REDUCED MOTION ───────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .hero-city, .hero-name, .hero-tagline, .hero-rule,
+      .hero-sub, .hero-cta { opacity: 1; animation: none; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo">
+      <img src="images/eve-keller-logo (3).svg" alt="IndyEve" class="nav-logo-img" />
+    </a>
+    <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener" class="nav-book">Contact</a>
+  </nav>
+
+  <main>
+
+    <!-- HERO (two-column: text left, orbit right) -->
+    <section id="hero" aria-label="Introduction">
+
+      <!-- Left: text -->
+      <div class="hero-left">
+        <div class="hero-inner">
+          <p class="hero-city">Indianapolis, Indiana</p>
+          <h1 class="hero-name">Indy<span>Eve.</span></h1>
+          <div class="hero-rule"></div>
+          <p class="hero-sub">
+            Real estate agent. Insurance professional. Sports bar franchise owner.
+            Speaker. Community leader. Brand founder. Teen wellness advocate.
+            Pick your Eve. She's here for all of it.
+          </p>
+          <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener" class="hero-cta">
+            Book a Call with Eve
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: orbit -->
+      <div class="hero-right" id="identities">
+        <div class="orbit-header">
+          <span class="orbit-eyebrow">Five ways in</span>
+          <h2 class="orbit-question" id="which-eve-label">Which Eve do you need?</h2>
+        </div>
+
+        <div class="orbit-scene" id="orbit-scene" role="list" aria-label="Eve's identities">
+
+        <!-- decorative dashed ring drawn in SVG so it scales perfectly -->
+        <svg class="orbit-ring-svg" viewBox="0 0 540 540" aria-hidden="true">
+          <circle cx="270" cy="270" r="200"
+            fill="none" stroke="#2D1B4E" stroke-width="1"
+            stroke-dasharray="5 8" opacity="0.12"/>
+        </svg>
+
+        <!-- Center -->
+        <div class="orbit-center">
+          <p class="orbit-center-name">Eve</p>
+          <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener"
+             class="orbit-center-cta" aria-label="Book a call with Eve on Calendly">Book a Call</a>
+        </div>
+
+        <!-- Spinning track — items positioned by JS -->
+        <div class="orbit-track" id="orbit-track" aria-hidden="true">
+
+          <div class="orbit-item" data-target="real-estate"
+               style="--ob-clr:#E07B39; --ob-txt:#FAF7F2">
+            <div class="orbit-counter">
+              <button class="orbit-bubble">
+                <span class="ob-icon">🏡</span>
+                <span class="ob-name">Real Estate</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="orbit-item" data-target="insurance"
+               style="--ob-clr:#1B3A5C; --ob-txt:#FAF7F2">
+            <div class="orbit-counter">
+              <button class="orbit-bubble">
+                <span class="ob-icon">🛡️</span>
+                <span class="ob-name">Insurance</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="orbit-item" data-target="sports-bra"
+               style="--ob-clr:#FAF7F2; --ob-txt:#2D1B4E">
+            <div class="orbit-counter">
+              <button class="orbit-bubble">
+                <span class="ob-icon">🛍️</span>
+                <span class="ob-name">The Sports Bra</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="orbit-item" data-target="speaker"
+               style="--ob-clr:#F5C842; --ob-txt:#2D1B4E">
+            <div class="orbit-counter">
+              <button class="orbit-bubble">
+                <span class="ob-icon">🎤</span>
+                <span class="ob-name">Speaker</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="orbit-item" data-target="natural"
+               style="--ob-clr:#2A6B4A; --ob-txt:#FAF7F2">
+            <div class="orbit-counter">
+              <button class="orbit-bubble">
+                <span class="ob-icon">🌱</span>
+                <span class="ob-name">Natural Helpers</span>
+              </button>
+            </div>
+          </div>
+
+        </div><!-- /orbit-track -->
+      </div><!-- /orbit-scene -->
+
+      <!-- accessible fallback list for screen readers -->
+      <ul style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">
+        <li><a href="#real-estate">Real Estate Agent</a></li>
+        <li><a href="#insurance">Insurance Agent</a></li>
+        <li><a href="#sports-bra">The Sports Bra</a></li>
+        <li><a href="#speaker">Speaker</a></li>
+        <li><a href="#natural">Natural Helpers</a></li>
+      </ul>
+
+        <div class="orbit-direct">
+          <span class="or-line"></span>
+          <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener">
+            Not sure? Just book a call →
+          </a>
+          <span class="or-line"></span>
+        </div>
+
+      </div><!-- /hero-right -->
+    </section><!-- /hero -->
+
+    <!-- ABOUT EVE -->
+    <section id="about" aria-label="About Eve Keller">
+      <div class="about-photo-col">
+        <img src="images/eve.jpg" alt="Eve Keller, Indianapolis Realtor, entrepreneur, and community leader" />
+      </div>
+      <div class="about-text-col">
+        <p class="about-eyebrow">About Eve</p>
+        <h2 class="about-heading">Hello, I'm <em>Eve.</em></h2>
+        <p class="about-bio">
+          I'll be the first to admit, navigating the world of home buying, business building, or anything in between can be a whirlwind. But that's exactly where I come in. I bring years of experience, an education background that means I actually explain things clearly, and a level of advocacy that doesn't stop until you're where you want to be.
+        </p>
+        <div class="about-pillars">
+          <div class="about-pillar">
+            <span class="pillar-dot"></span>
+            <p class="pillar-text"><strong>Focused on You:</strong> I partner with people from all walks of life and take the time to truly understand your needs.</p>
+          </div>
+          <div class="about-pillar">
+            <span class="pillar-dot"></span>
+            <p class="pillar-text"><strong>Quick to Respond:</strong> When you need me, I'm just a phone call or text away. Always.</p>
+          </div>
+          <div class="about-pillar">
+            <span class="pillar-dot"></span>
+            <p class="pillar-text"><strong>Highly Experienced:</strong> Indianapolis neighborhoods, schools, traffic patterns, market trends. Ask me anything.</p>
+          </div>
+        </div>
+        <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener" class="hero-cta" style="opacity:1;animation:none;">
+          Let's Work Together
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ═══ DETAIL SECTIONS ═══════════════════════════════════ -->
+
+    <!-- 01 Real Estate -->
+    <section id="real-estate" class="id-section" aria-label="Real Estate">
+      <div class="id-section-inner">
+        <aside class="id-aside reveal">
+          <span class="id-big-num" aria-hidden="true">01</span>
+          <span class="id-icon-lg" aria-hidden="true">🏡</span>
+          <span class="id-badge">Real Estate Agent</span>
+        </aside>
+        <div class="id-body reveal reveal-d1">
+          <h2 class="id-body-name">Real Estate</h2>
+          <div class="id-body-rule"></div>
+          <p class="id-body-pitch">
+            Hey there! I'm Eve Keller, your trusted Indianapolis Realtor — and I'll be the first to admit, navigating the world of home buying can be a whirlwind. But try not to stress — that's where I come in! With years of experience helping first-time buyers, military families, and LGBTQIA+ clients, I break down the real estate process in clear, empowering steps.
+          </p>
+          <div class="re-more-wrap" id="re-more" hidden>
+            <p class="id-body-pitch">
+              As a proud member of the Compass Military Division, I understand the unique needs of those who serve and support their families through every relocation or transition. I'm also an active part of OUT@Compass and Women of Compass, two incredible affinity groups that reflect Compass' commitment to equity, representation, and belonging.
+            </p>
+            <p class="id-body-pitch">
+              With my background in education, I specialize in simplifying complex concepts, ensuring that you feel informed and empowered every step of the way. I'll be your unwavering ally throughout this exciting adventure, helping you make the biggest purchase of your life with confidence.
+            </p>
+            <p class="id-body-pitch">
+              And speaking of trust — I'm not your average real estate agent. I go above and beyond for my clients. I've been known to water plants, walk pups — you name it. Because at the end of the day, finding your dream home isn't just about the bricks and mortar. It's about creating a space where you can truly feel at home.
+            </p>
+            <p class="id-body-pitch">
+              So, if you're ready to embark on this adventure, let's team up and make it happen — together.
+            </p>
+          </div>
+          <button class="re-toggle" aria-expanded="false" aria-controls="re-more">Read more &darr;</button>
+          <div class="testimonial-row">
+            <blockquote class="mini-quote">"Eve treats all of her clients like long lost friends. She's super approachable, hilarious, kind hearted, and puts you right at ease." <cite>Phoenix S., Buyer ★★★★★</cite></blockquote>
+            <blockquote class="mini-quote">"Working with Eve was a great experience. Thanks to Eve's help, we got this done in about two months. She is just on top of everything." <cite>Joseph B., Seller ★★★★★</cite></blockquote>
+          </div>
+          <p class="id-credential">Compass Real Estate · Compass Military Division · OUT@Compass · Women of Compass · LGBTQ Real Estate Alliance</p>
+          <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener" class="section-cta">
+            Book a Call with Eve →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Insurance -->
+    <section id="insurance" class="id-section" aria-label="Insurance">
+      <div class="id-section-inner">
+        <aside class="id-aside reveal">
+          <span class="id-big-num" aria-hidden="true">02</span>
+          <span class="id-icon-lg" aria-hidden="true">🛡️</span>
+          <span class="id-badge">Insurance Agent</span>
+        </aside>
+        <div class="id-body reveal reveal-d1">
+          <h2 class="id-body-name">Insurance</h2>
+          <div class="id-body-rule"></div>
+          <p class="id-body-pitch">
+            Nobody wants to think about the worst-case scenario until it's happening. That's my job: to think about it for you, find the right coverage at the right price, and make sure that when life swings hard, you're still standing. I work with individuals protecting their families and corporations protecting their bottom line.
+          </p>
+          <p class="id-credential">Individual &amp; Corporate Insurance · Indianapolis, IN</p>
+          <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener" class="section-cta">
+            Book a Call with Eve →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 The Sports Bra -->
+    <section id="sports-bra" class="id-section" aria-label="The Sports Bra">
+      <div class="id-section-inner">
+        <aside class="id-aside reveal">
+          <span class="id-big-num" aria-hidden="true">03</span>
+          <span class="id-icon-lg" aria-hidden="true">🛍️</span>
+          <span class="id-badge">Franchise Owner</span>
+        </aside>
+        <div class="id-body reveal reveal-d1">
+          <h2 class="id-body-name">The Sports Bra</h2>
+          <div class="id-body-rule"></div>
+          <p class="id-body-pitch">
+            Indiana is finally getting the sports bar it deserves — one where women's athletics are front and center, where they always belonged. I'm bringing The Sports Bra franchise to downtown Indianapolis, opening 2026. It's going to be one of those things people look back on and say, "I can't believe we didn't have that sooner."
+          </p>
+          <div class="re-more-wrap" id="sb-more" hidden>
+            <p class="id-body-pitch">
+              The Sports Bra is the world's first sports bar dedicated exclusively to women's sports. The concept is simple and powerful: a restaurant and bar where every screen, every conversation, and every cheer is for women athletes. Think family friendly, deliciously inclusive, with gluten-free, vegan, and vegetarian options — a game-changing vibe built for everyone.
+            </p>
+            <p class="id-body-pitch">
+              Born in Portland, OR, The Sports Bra has earned national recognition — named a USA Today 10 Best — and is now expanding across the country. Indianapolis joins St. Louis as one of the first new franchise locations, opening in 2026. If you want to be part of the opening, let's talk.
+            </p>
+          </div>
+          <button class="re-toggle" aria-expanded="false" aria-controls="sb-more">Read more &darr;</button>
+          <p class="id-credential">Franchise Owner · Opening Downtown Indianapolis 2026</p>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:center;">
+            <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener" class="section-cta">Book a Call with Eve →</a>
+            <a href="https://thesportsbraofficial.com/" target="_blank" rel="noopener" class="section-cta" style="background:var(--coral); border-color:var(--coral);">Visit The Sports Bra →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Speaker -->
+    <section id="speaker" class="id-section" aria-label="Speaker">
+      <div class="id-section-inner">
+        <aside class="id-aside reveal">
+          <span class="id-big-num" aria-hidden="true">04</span>
+          <span class="id-icon-lg" aria-hidden="true">🎤</span>
+          <span class="id-badge">Speaker</span>
+        </aside>
+        <div class="id-body reveal reveal-d1">
+          <h2 class="id-body-name">Speaker</h2>
+          <div class="id-body-rule"></div>
+          <p class="id-body-pitch">
+            I don't do motivational fluff. I bring real stories: the failures, the pivots, the moments that required real nerve to keep going. I speak on entrepreneurship, leadership, LGBTQ+ inclusion, and what it really takes to build multiple things at once without losing yourself. I'll leave your room fired up to do something about it.
+          </p>
+          <p class="id-credential">Motivational &amp; Corporate Speaking · Leadership Development · Keynotes &amp; Summits</p>
+          <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener" class="section-cta">
+            Book a Call with Eve →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Natural Helpers -->
+    <section id="natural" class="id-section" aria-label="Natural Helpers">
+      <div class="id-section-inner">
+        <aside class="id-aside reveal">
+          <span class="id-big-num" aria-hidden="true">05</span>
+          <span class="id-icon-lg" aria-hidden="true">🌱</span>
+          <span class="id-badge">Teen Wellness</span>
+        </aside>
+        <div class="id-body reveal reveal-d1">
+          <h2 class="id-body-name">Natural<br />Helpers</h2>
+          <div class="id-body-rule"></div>
+          <p class="id-body-pitch">
+            Teenagers are going through more than most adults understand, and they need real tools, not platitudes. Natural Helpers is a teen coping curriculum built for schools and organizations, with an app on the horizon. If you work with young people and want something that genuinely moves the needle, let's have that conversation.
+          </p>
+          <p class="id-credential">Teen Coping Curriculum · Future App · Schools &amp; Youth Organizations</p>
+          <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener" class="section-cta">
+            Book a Call with Eve →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="testimonials-header reveal">
+        <span class="testimonials-eyebrow">What clients say</span>
+        <h2 class="testimonials-heading" id="testimonials-heading">Real words from real people.</h2>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <div class="t-card t-card--wide reveal">
+          <div class="t-stars" aria-label="5 stars">★★★★★</div>
+          <p class="t-title">Most excellent professional down to earth real estate agent.</p>
+          <p class="t-body">As a first time home buyer I was extremely nervous about the whole outcome. Eve took her time to explain literally everything to me that I had no clue about and she was super patient with me in answering the multitude of questions that I had while searching and then throughout finding my house. Eve treats all of her clients like long lost friends. She's super approachable, hilarious, kind hearted, and puts you right at ease.</p>
+          <div class="t-byline">
+            <p class="t-name">Phoenix S.</p>
+            <p class="t-role">Buyer</p>
+          </div>
+        </div>
+
+        <div class="t-card reveal reveal-d1">
+          <div class="t-stars" aria-label="5 stars">★★★★★</div>
+          <p class="t-title">Fantastic experience!</p>
+          <p class="t-body">Eve made excellent recommendations about the sales price and various offers, communicated in a clear and timely manner and generally made the process as smooth as possible. I couldn't recommend her more highly!</p>
+          <div class="t-byline">
+            <p class="t-name">Alex H.</p>
+            <p class="t-role">Seller</p>
+          </div>
+        </div>
+
+        <div class="t-card reveal reveal-d1">
+          <div class="t-stars" aria-label="5 stars">★★★★★</div>
+          <p class="t-title">Very Professional and Personable</p>
+          <p class="t-body">Working with Eve was a great experience. She is fast, professional, and very kind. We had to sell my mother's estate. I have heard stories from friends about how this can take up to a year. Thanks to Eve's help, we got this done in about two months. She is just on top of everything.</p>
+          <div class="t-byline">
+            <p class="t-name">Joseph B.</p>
+            <p class="t-role">Seller</p>
+          </div>
+        </div>
+
+        <div class="t-card reveal reveal-d2">
+          <div class="t-stars" aria-label="5 stars">★★★★★</div>
+          <p class="t-title">Excellent collaborator</p>
+          <p class="t-body">Eve was (and is!) an excellent collaborator. As the expert in selling real estate, she provided me with just enough information along the way so I didn't get too overwhelmed. She maintained a positive attitude even if I was getting frustrated by various stages of the process. She was also helpful when it came to problem solving and making decisions as we went through the process.</p>
+          <div class="t-byline">
+            <p class="t-name">Rebecca B.</p>
+            <p class="t-role">Seller</p>
+          </div>
+        </div>
+
+        <div class="t-card reveal reveal-d2">
+          <div class="t-stars" aria-label="4 stars">★★★★☆</div>
+          <p class="t-title">Excellent service</p>
+          <p class="t-body">This was a tough project, but start to finish Eve helped me get through it in one piece. She provided consistent updates, helped coordinate with the title company, and was also there for moral support. I have already recommended her real estate services to colleagues. I'm excited to be working with her again!</p>
+          <div class="t-byline">
+            <p class="t-name">Rebecca B.</p>
+            <p class="t-role">Seller</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+
+    <div class="footer-grid">
+
+      <!-- Brand -->
+      <div class="footer-col footer-brand-col">
+        <a href="#hero">
+          <img src="images/eve-keller-logo (3).svg" alt="IndyEve" class="footer-logo-img" />
+        </a>
+        <p class="footer-tagline">Indianapolis, Indiana</p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.facebook.com/EveKellerIndyRealtor" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/compassindy" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h3 class="footer-col-heading">Contact</h3>
+        <ul class="footer-col-list">
+          <li><a href="tel:3174719087">(317) 471-9087</a></li>
+          <li><a href="https://www.indyeve.com" target="_blank" rel="noopener">IndyEve.com</a></li>
+          <li><a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener">Schedule a Call</a></li>
+        </ul>
+        <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener" class="footer-cta-btn">Book a Call</a>
+      </div>
+
+      <!-- Affiliations -->
+      <div class="footer-col">
+        <h3 class="footer-col-heading">Affiliations</h3>
+        <ul class="footer-col-list">
+          <li>Compass Real Estate</li>
+          <li>LGBTQ+ Real Estate Alliance</li>
+          <li>Compass Military Division</li>
+          <li>OUT@Compass</li>
+          <li>Women of Compass</li>
+          <li>USA Prides</li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-col">
+        <h3 class="footer-col-heading">Services</h3>
+        <ul class="footer-col-list">
+          <li><a href="#real-estate">Real Estate</a></li>
+          <li><a href="#insurance">Insurance</a></li>
+          <li><a href="#sports-bra">The Sports Bra</a></li>
+          <li><a href="#speaker">Speaking</a></li>
+          <li><a href="#natural">Natural Helpers</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 Eve Keller. All rights reserved.</p>
+      <p class="footer-copy">Built for IndyEve.com</p>
+    </div>
+
+  </footer>
+
+  <script>
+    // ── Nav pin ───────────────────────────────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('pinned', window.scrollY > 50);
+    }, { passive: true });
+
+    // ── Scroll reveal ─────────────────────────────────────────
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
+
+    // ── Orbit system ──────────────────────────────────────────
+    (function initOrbit() {
+      const scene   = document.getElementById('orbit-scene');
+      const track   = document.getElementById('orbit-track');
+      const items   = Array.from(track.querySelectorAll('.orbit-item'));
+      const N       = items.length;
+      const ANIM_DUR = 32; // must match CSS animation-duration in seconds
+
+      // Set item sizes based on scene size
+      function itemSize() {
+        return Math.max(80, Math.min(130, scene.offsetWidth * 0.2));
+      }
+
+      // Place items evenly around the circle
+      function positionItems() {
+        const sz = itemSize();
+        const half = sz / 2;
+        const R = scene.offsetWidth * 0.375; // orbit radius = 37.5% of scene
+
+        items.forEach((item, i) => {
+          // Start at top (-π/2) and go clockwise
+          const angle = (2 * Math.PI * i / N) - Math.PI / 2;
+          const x = Math.cos(angle) * R;
+          const y = Math.sin(angle) * R;
+          item.style.width  = sz + 'px';
+          item.style.height = sz + 'px';
+          item.style.left   = (scene.offsetWidth  / 2 + x - half) + 'px';
+          item.style.top    = (scene.offsetHeight / 2 + y - half) + 'px';
+        });
+      }
+
+      positionItems();
+
+      // Reposition on resize
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(positionItems, 120);
+      });
+
+      // Pause/resume entire orbit on hover
+      const counters = track.querySelectorAll('.orbit-counter');
+      function setOrbit(state) {
+        track.style.animationPlayState = state;
+        counters.forEach(c => c.style.animationPlayState = state);
+      }
+
+      items.forEach(item => {
+        item.addEventListener('mouseenter', () => setOrbit('paused'));
+        item.addEventListener('mouseleave', () => setOrbit('running'));
+        item.addEventListener('focusin',    () => setOrbit('paused'));
+        item.addEventListener('focusout',   () => setOrbit('running'));
+
+        // Click → scroll to matching detail section
+        const target = item.dataset.target;
+        item.addEventListener('click', () => {
+          const el = document.getElementById(target);
+          if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        });
+
+        // Keyboard on the button inside
+        item.querySelector('.orbit-bubble').addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const el = document.getElementById(target);
+            if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Disable animation entirely for prefers-reduced-motion
+      if (prefersReduced) {
+        track.style.animation = 'none';
+        counters.forEach(c => c.style.animation = 'none');
+      }
+    })();
+
+    // Read more toggles
+    document.querySelectorAll('.re-toggle').forEach(btn => {
+      const target = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!target) return;
+      btn.addEventListener('click', () => {
+        const open = target.hasAttribute('hidden');
+        if (open) {
+          target.removeAttribute('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+          btn.innerHTML = 'Read less &uarr;';
+        } else {
+          target.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.innerHTML = 'Read more &darr;';
+        }
+      });
+    });
+  </script>
+
+  <!-- Chatbot widget -->
+  <script src="https://krystal-beachy-devyn.ngrok-free.dev/api/widget?id=80e26a3ece574620912d6804639a5544&ngrok-skip-browser-warning=true"></script>
+
+</body>
+</html>

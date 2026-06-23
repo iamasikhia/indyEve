@@ -87,6 +87,30 @@
       background: var(--gold);
       color: var(--plum);
     }
+    .nav-contact-wrap { position: relative; }
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 0.75rem);
+      right: 0;
+      background: var(--plum);
+      border: 1px solid rgba(245,200,66,0.3);
+      border-radius: 6px;
+      padding: 0.5rem 0;
+      min-width: 200px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+      z-index: 200;
+    }
+    .nav-dropdown[hidden] { display: none; }
+    .nav-dropdown a {
+      display: block;
+      padding: 0.65rem 1.25rem;
+      font-family: var(--ff-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--offwhite);
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-dropdown a:hover { background: rgba(245,200,66,0.12); color: var(--gold); }
 
     /* ── HERO ─────────────────────────────────────────────── */
     #hero {
@@ -395,7 +419,8 @@
     .orbit-item:hover .orbit-bubble,
     .orbit-item:focus-within .orbit-bubble {
       transform: scale(1.18);
-      box-shadow: 0 10px 36px rgba(0,0,0,0.22);
+      box-shadow: 0 10px 36px rgba(0,0,0,0.28), 0 0 0 4px var(--gold);
+      outline: none;
     }
 
     .ob-icon {
@@ -418,10 +443,11 @@
       align-items: center;
       gap: 1rem;
       margin-top: 1rem;
-      width: min(100%, 620px);
+      width: min(100%, 740px);
+      padding: 0 1rem;
     }
     .orbit-direct .or-line {
-      flex: 1; height: 1px; background: var(--rule);
+      flex: 1; height: 1px; background: rgba(250,247,242,0.3);
     }
     .orbit-direct a {
       font-family: var(--ff-body);
@@ -429,11 +455,11 @@
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: rgba(250,247,242,0.7);
       white-space: nowrap;
       transition: color 0.2s;
     }
-    .orbit-direct a:hover { color: var(--coral); }
+    .orbit-direct a:hover { color: var(--gold); }
 
     /* Mobile fallback: orbit shrinks but stays circular */
     @media (max-width: 420px) {
@@ -444,6 +470,7 @@
     .id-section {
       padding: 5.5rem 5%;
       border-top: 1px solid var(--rule);
+      scroll-margin-top: 80px;
     }
     .id-section:nth-child(even) { background: var(--section-alt); }
     .id-section:nth-child(odd)  { background: var(--offwhite); }
@@ -1029,7 +1056,14 @@
     <a href="#hero" class="nav-logo">
       <img src="images/eve-keller-logo (3).svg" alt="IndyEve" class="nav-logo-img" />
     </a>
-    <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener" class="nav-book">Contact</a>
+    <div class="nav-contact-wrap">
+      <button class="nav-book nav-contact-btn" aria-expanded="false" aria-controls="nav-dropdown">Contact</button>
+      <div class="nav-dropdown" id="nav-dropdown" hidden>
+        <a href="tel:+13174719087">📞 (317) 471-9087</a>
+        <a href="mailto:eve@indyeve.com">✉️ eve@indyeve.com</a>
+        <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener">📅 Book a Call</a>
+      </div>
+    </div>
   </nav>
 
   <main>
@@ -1049,7 +1083,7 @@
             Pick your Eve. She's here for all of it.
           </p>
           <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener" class="hero-cta">
-            Book a Call with Eve
+            Let's Connect
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -1145,13 +1179,6 @@
         <li><a href="#natural">Natural Helpers</a></li>
       </ul>
 
-        <div class="orbit-direct">
-          <span class="or-line"></span>
-          <a href="https://solo.centriai.com/book/indyeve" target="_blank" rel="noopener">
-            Not sure? Just book a call →
-          </a>
-          <span class="or-line"></span>
-        </div>
 
       </div><!-- /hero-right -->
     </section><!-- /hero -->
@@ -1557,6 +1584,22 @@
       }
     })();
 
+    // Nav contact dropdown
+    const contactBtn = document.querySelector('.nav-contact-btn');
+    const contactDrop = document.getElementById('nav-dropdown');
+    if (contactBtn && contactDrop) {
+      contactBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = contactDrop.hasAttribute('hidden');
+        contactDrop[open ? 'removeAttribute' : 'setAttribute']('hidden', '');
+        contactBtn.setAttribute('aria-expanded', open);
+      });
+      document.addEventListener('click', () => {
+        contactDrop.setAttribute('hidden', '');
+        contactBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
     // Read more toggles
     document.querySelectorAll('.re-toggle').forEach(btn => {
       const target = document.getElementById(btn.getAttribute('aria-controls'));
@@ -1577,7 +1620,7 @@
   </script>
 
   <!-- Chatbot widget -->
-  <script src="https://krystal-beachy-devyn.ngrok-free.dev/api/widget?id=80e26a3ece574620912d6804639a5544&ngrok-skip-browser-warning=true"></script>
+  <script src="https://solo.centriai.com/api/widget?id=80e26a3ece574620912d6804639a5544"></script>
 
 </body>
 </html>
